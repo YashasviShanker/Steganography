@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, send_file, jsonify
-from stegano import lsb
+# from stegano import lsb  <-- Removed heavy dependency
+import lsb_stegano as lsb # <-- Local lightweight implementation
 from PIL import Image
 import os
 import io

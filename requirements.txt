@@ -1,4 +1,2 @@
 Flask
-opencv-python-headless
-stegano
 Pillow
