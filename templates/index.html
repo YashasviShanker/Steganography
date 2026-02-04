@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Steganography</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='1.2') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>CYBER SCIENCE</h1>
+            </div>
+            <p class="subtitle">Secure Data Embedding System</p>
+        </header>
+
+        <main>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="hide">
+                    <i class="fas fa-lock"></i> Hide Data
+                </button>
+                <button class="tab-btn" data-tab="reveal">
+                    <i class="fas fa-unlock"></i> Reveal Data
+                </button>
+            </div>
+
+            <div class="content">
+                <!-- Hide Data Section -->
+                <div id="hide-section" class="tab-content active">
+                    <div class="card glass">
+                        <h2>Encrypt Message</h2>
+                        <form id="hide-form">
+                            <div class="file-upload">
+                                <input type="file" id="hide-image" name="image" accept="image/*" required>
+                                <label for="hide-image">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose Image File</span>
+                                </label>
+                                <div id="hide-file-name" class="file-name">No file chosen</div>
+                            </div>
+                            
+                            <div class="preview-area" id="hide-preview-container">
+                                <img id="hide-preview" src="" alt="Preview">
+                            </div>
+
+                            <div class="input-group">
+                                <textarea id="secret-message" name="message" placeholder="Enter your secret message here..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="action-btn">
+                                <i class="fas fa-file-export"></i> Embed & Download
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Reveal Data Section -->
+                <div id="reveal-section" class="tab-content">
+                    <div class="card glass">
+                        <h2>Decrypt Message</h2>
+                        <form id="reveal-form">
+                            <div class="file-upload">
+                                <input type="file" id="reveal-image" name="image" accept="image/*" required>
+                                <label for="reveal-image">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose Encrypted Image</span>
+                                </label>
+                                <div id="reveal-file-name" class="file-name">No file chosen</div>
+                            </div>
+
+                            <div class="preview-area" id="reveal-preview-container">
+                                <img id="reveal-preview" src="" alt="Preview">
+                            </div>
+
+                            <button type="submit" class="action-btn">
+                                <i class="fas fa-eye"></i> Reveal Message
+                            </button>
+                        </form>
+
+                        <div id="reveal-result" class="result-area hidden">
+                            <h3>Hidden Message:</h3>
+                            <div class="message-box">
+                                <p id="revealed-text"></p>
+                                <button id="copy-btn" title="Copy to clipboard"><i class="fas fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Cyber Science Steganography. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <!-- Loader -->
+    <div id="loader" class="loader-container hidden">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- <div id="debug-console">Debug Console Initialized...<br></div> -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
